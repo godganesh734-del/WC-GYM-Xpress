@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>The Wellness Club Gym Xpress · premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 'sans': ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            'gym-dark': '#0b090a',
+            'gym-red': '#dc2626',
+            'gym-red-dark': '#b91c1c',
+            'gym-glow': 'rgba(220, 38, 38, 0.25)',
+          },
+          backdropBlur: { 'glass': '16px' }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0b090a;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      color: #f1f1f1;
+    }
+    .glass-card {
+      background: rgba(15, 12, 13, 0.65);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid rgba(220, 38, 38, 0.15);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.7);
+    }
+    .glass-nav {
+      background: rgba(8, 6, 7, 0.8);
+      backdrop-filter: blur(16px) saturate(200%);
+      -webkit-backdrop-filter: blur(16px) saturate(200%);
+      border-bottom: 1px solid rgba(220, 38, 38, 0.2);
+    }
+    .btn-red-glow {
+      background: linear-gradient(145deg, #dc2626, #b91c1c);
+      box-shadow: 0 0 24px rgba(220, 38, 38, 0.4);
+      transition: all 0.2s ease;
+    }
+    .btn-red-glow:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 40px rgba(220, 38, 38, 0.7);
+    }
+    .btn-outline-red {
+      background: rgba(220, 38, 38, 0.05);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      transition: 0.2s;
+    }
+    .btn-outline-red:hover {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: #dc2626;
+    }
+    .feature-hover {
+      transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .feature-hover:hover {
+      transform: translateY(-6px) scale(1.02);
+      background: rgba(220, 38, 38, 0.08);
+      border-color: rgba(220, 38, 38, 0.4);
+      box-shadow: 0 12px 30px -8px rgba(220, 38, 38, 0.2);
+    }
+    .pricing-card { transition: 0.25s ease; }
+    .pricing-card:hover { transform: translateY(-8px); }
+    .badge-best {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+    }
+    .red-glow-text { text-shadow: 0 0 20px rgba(220, 38, 38, 0.3); }
+    #mobile-menu { transition: all 0.25s ease; transform-origin: top; }
+    #mobile-menu.hidden { display: none; opacity: 0; transform: scaleY(0.95); }
+    #mobile-menu:not(.hidden) { display: block; opacity: 1; }
+    .hero-overlay {
+      background: radial-gradient(circle at 20% 30%, rgba(180, 20, 20, 0.2), #0b090a 85%);
+    }
+    .service-icon {
+      width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #dc2626;
+      filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.3));
+      transition: 0.2s;
+    }
+    .feature-hover:hover .service-icon {
+      color: #f87171;
+      filter: drop-shadow(0 0 14px rgba(220, 38, 38, 0.6));
+    }
+    .service-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke-width: 1.8;
+      fill: none;
+      stroke: currentColor;
+    }
+    /* Modal overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(8, 6, 7, 0.85);
+      backdrop-filter: blur(18px) saturate(200%);
+      -webkit-backdrop-filter: blur(18px) saturate(200%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 1rem;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-content {
+      background: rgba(15, 12, 13, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      border-radius: 2rem;
+      max-width: 900px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+    }
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+    .modal-content::-webkit-scrollbar { width: 4px; }
+    .modal-content::-webkit-scrollbar-track { background: transparent; }
+    .modal-content::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 10px; }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: rgba(220, 38, 38, 0.15);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      color: #f1f1f1;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+      z-index: 10;
+    }
+    .modal-close:hover {
+      background: rgba(220, 38, 38, 0.3);
+      transform: rotate(90deg);
+    }
+    .amenity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .amenity-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 1rem;
+      padding: 0.75rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .amenity-item:hover {
+      background: rgba(220, 38, 38, 0.08);
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+    .amenity-item .service-icon {
+      width: 1.8rem;
+      height: 1.8rem;
+    }
+    .amenity-item span {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #d1d5db;
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 640px) {
+      .hero-headline { font-size: 2.4rem; line-height: 1.2; }
+      .amenity-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+      .modal-content { padding: 1.5rem 1rem; }
+      .amenity-item .service-icon { width: 1.5rem; height: 1.5rem; }
+      .amenity-item span { font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="glass-nav fixed top-0 left-0 w-full z-50 py-3 px-4 md:px-8 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl font-extrabold tracking-tight text-white drop-shadow-md">🏋️<span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700"> WC</span> GYM</span>
+      <span class="hidden sm:inline text-[10px] uppercase tracking-widest text-red-400/70 border-l border-red-500/30 pl-3 ml-1">Xpress</span>
+    </div>
+    <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+      <a href="#home" class="hover:text-red-400 transition">Home</a>
+      <a href="#services" class="hover:text-red-400 transition">Amenities</a>
+      <a href="#pricing" class="hover:text-red-400 transition">Plans</a>
+      <a href="#timing" class="hover:text-red-400 transition">Timing</a>
+      <a href="https://wa.me/917003033649?text=Hi!%20I%20want%20to%20join%20The%20Wellness%20Club%20Gym%20Xpress" target="_blank" class="btn-red-glow text-white px-5 py-2 rounded-full text-sm font-semibold shadow-lg">Join Now</a>
+    </div>
+    <button id="menu-toggle" class="md:hidden text-gray-300 focus:outline-none text-2xl">☰</button>
+  </nav>
+
+  <!-- mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden fixed top-[68px] left-0 w-full glass-card z-40 p-5 rounded-b-2xl border-t-0">
+    <div class="flex flex-col space-y-4 text-base">
+      <a href="#home" class="hover:text-red-400 transition px-2 py-1">Home</a>
+      <a href="#services" class="hover:text-red-400 transition px-2 py-1">Amenities</a>
+      <a href="#pricing" class="hover:text-red-400 transition px-2 py-1">Plans</a>
+      <a href="#timing" class="hover:text-red-400 transition px-2 py-1">Timing</a>
+      <a href="https://wa.me/917003033649?text=Hi!%20I%20want%20to%20join%20The%20Wellness%20Club%20Gym%20Xpress" target="_blank" class="btn-red-glow text-center text-white px-5 py-3 rounded-full font-semibold">Join Now</a>
+    </div>
+  </div>
+
+  <main class="pt-20 md:pt-24">
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="relative min-h-[90vh] flex items-center px-4 md:px-10 overflow-hidden" style="background: #0b090a;">
+      <div class="absolute inset-0 z-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center bg-no-repeat"></div>
+      <div class="absolute inset-0 z-0 hero-overlay"></div>
+      <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0b090a] to-transparent z-0"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto text-center md:text-left">
+        <div class="inline-block bg-red-600/20 backdrop-blur-sm text-red-300 text-xs font-bold px-4 py-1 rounded-full border border-red-500/30 mb-4">🔥 The Largest Gym Chain in India</div>
+        <h1 class="hero-headline text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight">
+          <span class="text-white">UNLEASH YOUR</span><br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700 red-glow-text">POWER</span>
+        </h1>
+        <p class="mt-4 text-base md:text-lg text-gray-300/90 max-w-2xl mx-auto md:mx-0 leading-relaxed">
+          The Wellness Club Gym Xpress · Serampore's top-rated fitness destination.<br />
+          <span class="text-red-400 font-semibold">51+ ⭐ 5-star Google reviews</span> — join the community.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
+          <a href="https://wa.me/917003033649?text=Hi!%20I%20want%20to%20join%20The%20Wellness%20Club%20Gym%20Xpress" target="_blank" class="btn-red-glow text-white px-8 py-4 rounded-full text-lg font-semibold shadow-2xl flex items-center gap-2">
+            <span>📲</span> Join Now
+          </a>
+          <a href="#pricing" class="btn-outline-red text-gray-200 px-8 py-4 rounded-full text-lg font-medium backdrop-blur-sm">View Plans</a>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-5 justify-center md:justify-start">
+          <div class="glass-card rounded-2xl px-5 py-3 flex items-center gap-3 backdrop-blur-sm border-red-500/20">
+            <span class="text-3xl font-extrabold text-red-500">51+</span>
+            <span class="text-sm font-medium text-gray-300">⭐ Google Reviews<br /><span class="text-red-300 text-xs">5-star rated</span></span>
+          </div>
+          <div class="glass-card rounded-2xl px-5 py-3 flex items-center gap-3 backdrop-blur-sm border-red-500/20">
+            <span class="text-2xl">🏆</span>
+            <span class="text-sm font-medium text-gray-300">Top Rated Gym<br /><span class="text-red-300 text-xs">Serampore</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRUST BAR ===== -->
+    <div class="bg-[#100d0e] py-4 border-y border-red-500/10 flex flex-wrap justify-center items-center gap-6 px-4 text-sm">
+      <span class="flex items-center gap-2"><span class="text-red-500 text-xl">★</span> 51+ Golden Reviews</span>
+      <span class="w-px h-6 bg-red-500/20 hidden sm:block"></span>
+      <span class="flex items-center gap-2">🏅 Top Rated Gym in Serampore</span>
+      <span class="w-px h-6 bg-red-500/20 hidden sm:block"></span>
+      <span class="flex items-center gap-2 text-red-400">📞 <a href="tel:7003802209">7003802209</a> / <a href="tel:7003033649">7003033649</a></span>
+    </div>
+
+    <!-- ===== SERVICES : COMPACT BANNER + MODAL ===== -->
+    <section id="services" class="py-20 px-4 md:px-8 bg-[#0b090a]">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="glass-card rounded-3xl p-8 md:p-10 border border-red-500/20 relative overflow-hidden">
+          <div class="absolute -top-20 -right-20 w-60 h-60 bg-red-600/10 rounded-full blur-3xl"></div>
+          <h2 class="text-3xl md:text-4xl font-extrabold">
+            <span class="text-white">World-Class </span><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700">Facilities</span>
+          </h2>
+          <p class="text-gray-400 mt-2 text-sm md:text-base">Everything you need to transform your fitness journey</p>
+          
+          <!-- Glowing Action Button -->
+          <button id="openModalBtn" class="mt-6 btn-red-glow text-white px-8 py-4 rounded-full text-lg font-semibold shadow-2xl inline-flex items-center gap-3 transition-all hover:scale-[1.02]">
+            <span>View All 20+ Premium Amenities & Services</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MODAL OVERLAY ===== -->
+    <div id="amenityModal" class="modal-overlay">
+      <div class="modal-content">
+        <button id="closeModalBtn" class="modal-close" aria-label="Close amenities">✕</button>
+        <h3 class="text-2xl md:text-3xl font-extrabold text-white mt-2 text-center">🏋️ All Premium Amenities</h3>
+        <p class="text-gray-400 text-sm text-center mt-1">20+ world-class services under one roof</p>
+        <div class="amenity-grid">
+          <!-- 20+ amenities with SVG icons (same as before) -->
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><path d="M7 7c.5-1 2-2 4-2h2c2 0 3.5 1 4 2"/><path d="M7 7v3c0 1.5 1 2.5 2 3l1 4c0 1.5-1 2.5-2 3"/><path d="M17 7v3c0 1.5-1 2.5-2 3l-1 4c0 1.5 1 2.5 2 3"/><path d="M7 10c-1.5.5-3 1-4 3"/><path d="M17 10c1.5.5 3 1 4 3"/></svg></span><span>Yoga</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="2.5"/><path d="M9 11c0 1.5 1 2.5 2 3l1 3c0 1.5-1 2.5-2 3"/><path d="M15 11c0 1.5-1 2.5-2 3l-1 3c0 1.5 1 2.5 2 3"/><path d="M8 14c-1.5.5-3 1-4 3"/><path d="M16 14c1.5.5 3 1 4 3"/></svg></span><span>Zumba</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 4v4"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M6 16h12"/><path d="M10 20h4"/></svg></span><span>Aerobics</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M6 4l4 4-4 4"/><path d="M18 20l-4-4 4-4"/><path d="M8 16l4-4-4-4"/><path d="M16 8l-4 4 4 4"/></svg></span><span>Cross Fit</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 15l4-4 3 3 5-5 3 3"/><path d="M4 10l4-4 3 3 5-5 3 3"/></svg></span><span>Cardio</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4 12H2"/><path d="M22 12h-2"/><path d="M19.07 4.93l-2.83 2.83"/><path d="M6.9 16.24l-2.83 2.83"/><path d="M6.9 7.76L4.07 4.93"/><path d="M19.07 19.07l-2.83-2.83"/></svg></span><span>AC Gym</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M8 8h8"/><path d="M8 12h6"/><path d="M12 16h4"/><path d="M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg></span><span>Diet Counselling</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></svg></span><span>Female Trainer</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4 12H2"/><path d="M22 12h-2"/><path d="M19.07 4.93l-2.83 2.83"/><path d="M6.9 16.24l-2.83 2.83"/><path d="M6.9 7.76L4.07 4.93"/><path d="M19.07 19.07l-2.83-2.83"/><circle cx="12" cy="12" r="2"/></svg></span><span>Imported Equip.</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="4"/><path d="M4 20v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/><path d="M16 6l2 2-6 6-4-4"/></svg></span><span>Certified Trainers</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M6 8h12"/><path d="M8 8v8"/><path d="M16 8v8"/><path d="M6 16h12"/></svg></span><span>Strength Training</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 10l4-4 4 4-4 4z"/><path d="M20 14l-4 4-4-4 4-4z"/><path d="M4 20l4-4 4 4-4 4z"/><path d="M20 10l-4 4-4-4 4-4z"/></svg></span><span>Functional Training</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 12h4"/><path d="M17 12h4"/><path d="M7 8v8"/><path d="M17 8v8"/><path d="M7 12h10"/></svg></span><span>Weight Training</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M8 12h8"/><path d="M12 8v8"/><circle cx="12" cy="12" r="8"/></svg></span><span>Massage</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8 16h8"/></svg></span><span>Free Parking</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><path d="M4 20v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/><path d="M12 12v4"/></svg></span><span>Personal Trainer</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M8 6h8"/><path d="M6 10h12"/><path d="M8 14h8"/><path d="M10 18h4"/></svg></span><span>Steam Bath</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M5 12l4-4 4 4-4 4z"/><path d="M19 12l-4 4-4-4 4-4z"/><path d="M12 5l-4 4-4-4 4-4z"/><path d="M12 19l-4-4-4 4 4 4z"/></svg></span><span>Free WiFi</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M20 4L4 20"/><circle cx="12" cy="12" r="2"/></svg></span><span>HIIT</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12v8a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V4z"/><path d="M18 12h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2"/><path d="M6 20h12"/></svg></span><span>Cafe</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M10 8h4"/><path d="M10 12h4"/><path d="M10 16h4"/></svg></span><span>Showers & Lockers</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span><span>3000+ Sq Ft</span></div>
+          <div class="amenity-item"><span class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="2.5"/><path d="M10 11l-2 4 2 2"/><path d="M14 11l2 4-2 2"/><path d="M12 15v4"/></svg></span><span>Unisex Gym</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRICING ===== -->
+    <section id="pricing" class="py-20 px-4 md:px-8 bg-[#0f0c0d]">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="section-title text-3xl md:text-4xl font-extrabold text-center">
+          <span class="text-white">Membership </span><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700">Plans</span>
+        </h2>
+        <p class="text-center text-gray-400 mt-2 mb-2">Admission fee ₹1,000 (one-time) · flexible plans</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+          <div class="glass-card pricing-card rounded-3xl p-6 flex flex-col items-start border border-red-500/10 hover:border-red-500/30">
+            <h3 class="text-xl font-bold text-white">1 Month</h3>
+            <div class="my-2"><span class="text-4xl font-extrabold text-white">₹1,199</span><span class="text-gray-400 text-sm ml-1">/mo</span></div>
+            <div class="text-sm text-gray-400 mt-1"><span class="text-red-400">+</span> ₹1,000 admission</div>
+            <ul class="space-y-2 text-sm text-gray-300 flex-1 mt-4">
+              <li>✓ Full gym access</li>
+              <li>✓ All group classes</li>
+            </ul>
+            <a href="https://wa.me/917003033649?text=I%20want%201%20Month%20plan%20at%20Wellness%20Club" target="_blank" class="mt-6 w-full btn-outline-red text-center py-3 rounded-xl text-white font-medium">Join Now</a>
+          </div>
+          <div class="glass-card pricing-card rounded-3xl p-6 flex flex-col items-start border border-red-500/10 hover:border-red-500/30">
+            <h3 class="text-xl font-bold text-white">3 Months</h3>
+            <div class="my-2"><span class="text-4xl font-extrabold text-white">₹2,999</span><span class="text-gray-400 text-sm ml-1">/3mo</span></div>
+            <div class="text-sm text-gray-400 mt-1"><span class="text-red-400">+</span> ₹1,000 admission</div>
+            <ul class="space-y-2 text-sm text-gray-300 flex-1 mt-4">
+              <li>✓ All classes & cardio</li>
+              <li>✓ Diet counselling</li>
+            </ul>
+            <a href="https://wa.me/917003033649?text=I%20want%203%20Months%20plan%20at%20Wellness%20Club" target="_blank" class="mt-6 w-full btn-outline-red text-center py-3 rounded-xl text-white font-medium">Join Now</a>
+          </div>
+          <div class="glass-card pricing-card rounded-3xl p-6 flex flex-col items-start border border-red-500/30 relative overflow-hidden">
+            <span class="badge-best absolute top-0 right-0 text-white text-[10px] font-bold px-4 py-1 rounded-bl-2xl rounded-tr-2xl">BEST VALUE</span>
+            <h3 class="text-xl font-bold text-white">6 Months</h3>
+            <div class="my-2"><span class="text-4xl font-extrabold text-white">₹5,499</span><span class="text-gray-400 text-sm ml-1">/6mo</span></div>
+            <div class="text-sm text-gray-400 mt-1"><span class="text-red-400">+</span> ₹1,000 admission</div>
+            <ul class="space-y-2 text-sm text-gray-300 flex-1 mt-4">
+              <li>✓ Everything +</li>
+              <li>✓ Personal trainer</li>
+              <li>✓ Steam & massage</li>
+            </ul>
+            <a href="https://wa.me/917003033649?text=I%20want%206%20Months%20plan%20at%20Wellness%20Club" target="_blank" class="mt-6 w-full btn-red-glow text-center py-3 rounded-xl text-white font-semibold">Join Now</a>
+          </div>
+        </div>
+        <div class="mt-8 text-center glass-card max-w-md mx-auto rounded-2xl p-5 border border-red-500/20">
+          <span class="text-sm text-gray-400">Annual plan</span>
+          <div class="text-3xl font-extrabold text-white">₹8,999 <span class="text-sm font-normal text-gray-400">/12mo</span></div>
+          <div class="text-xs text-red-300 mt-1">🔥 Best for long-term commitment</div>
+          <a href="https://wa.me/917003033649?text=I%20want%2012%20Months%20plan%20at%20Wellness%20Club" target="_blank" class="mt-3 inline-block btn-outline-red text-white px-6 py-2 rounded-full text-sm">Enquire now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TIMING & CONTACT ===== -->
+    <section id="timing" class="py-20 px-4 md:px-8 bg-[#0b090a]">
+      <div class="max-w-4xl mx-auto glass-card rounded-4xl p-8 md:p-12 border border-red-500/10 backdrop-blur-2xl">
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-2xl font-bold text-white flex items-center gap-2">🕒 Gym Timing</h3>
+            <div class="mt-4 space-y-2 text-gray-300">
+              <div class="flex justify-between border-b border-white/5 pb-2"><span class="font-medium">Mon – Sat</span> <span class="text-red-400 font-semibold">6:00 AM – 10:30 PM</span></div>
+              <div class="flex justify-between pt-1"><span class="font-medium">Sunday</span> <span class="text-red-400 font-semibold">9:00 AM – 12:30 PM</span></div>
+            </div>
+            <div class="mt-6">
+              <p class="text-sm text-gray-400 flex items-start gap-2"><span>📍</span> 2nd floor, PARBATI COMPLEX, PANCHU BABUR BAZAR, 11 No, Grand Trunk Rd, Serampore, WB 712201</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-white flex items-center gap-2">📞 Contact</h3>
+            <div class="mt-4 space-y-3">
+              <a href="tel:7003802209" class="flex items-center gap-3 text-gray-200 hover:text-red-400 transition"><span class="text-red-500 text-xl">📱</span> 7003802209</a>
+              <a href="tel:7003033649" class="flex items-center gap-3 text-gray-200 hover:text-red-400 transition"><span class="text-red-500 text-xl">📱</span> 7003033649</a>
+              <div class="flex flex-wrap gap-3 mt-4">
+                <a href="https://wa.me/917003033649?text=Hi!%20I%20want%20to%20join%20The%20Wellness%20Club%20Gym%20Xpress" target="_blank" class="btn-red-glow text-white px-6 py-3 rounded-full text-sm font-bold shadow-lg">💬 WhatsApp</a>
+                <a href="tel:7003033649" class="btn-outline-red text-white px-6 py-3 rounded-full text-sm font-medium">📞 Call Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-[#080607] border-t border-red-500/10 px-4 md:px-8 py-12">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="text-white font-bold text-lg flex items-center gap-2">🏋️ The Wellness Club Gym Xpress</h4>
+          <p class="text-gray-400 text-sm mt-2 max-w-xs">2nd floor, PARBATI COMPLEX, PANCHU BABUR BAZAR, 11 No, Grand Trunk Rd, Serampore, West Bengal 712201</p>
+        </div>
+        <div>
+          <h5 class="text-white font-semibold">Quick links</h5>
+          <div class="mt-2 space-y-1 text-sm text-gray-400">
+            <a href="#home" class="block hover:text-red-400">Home</a>
+            <a href="#services" class="block hover:text-red-400">Amenities</a>
+            <a href="#pricing" class="block hover:text-red-400">Plans</a>
+            <a href="#timing" class="block hover:text-red-400">Timing</a>
+          </div>
+        </div>
+        <div>
+          <h5 class="text-white font-semibold">Connect</h5>
+          <a href="https://www.instagram.com/thewellnessgymxpress_serampore/" target="_blank" class="inline-flex items-center gap-2 text-pink-400 hover:text-pink-300 transition mt-2 text-lg">
+            <span class="text-3xl">📸</span> @thewellnessgymxpress_serampore
+          </a>
+          <div class="mt-4 text-xs text-gray-500">51+ ★★★★★ reviews on Google</div>
+        </div>
+      </div>
+      <div class="text-center text-gray-600 text-xs border-t border-red-500/10 mt-10 pt-6">© 2026 The Wellness Club Gym Xpress — largest gym chain in India</div>
+    </footer>
+  </main>
+
+  <!-- Modal toggle script -->
+  <script>
+    (function() {
+      const modal = document.getElementById('amenityModal');
+      const openBtn = document.getElementById('openModalBtn');
+      const closeBtn = document.getElementById('closeModalBtn');
+
+      function openModal() {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      // close on backdrop click
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+      });
+      // close on Escape
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+      });
+
+      // mobile menu toggle
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function(e) {
+          e.stopPropagation();
+          menu.classList.toggle('hidden');
+        });
+        menu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => menu.classList.add('hidden'));
+        });
+        document.addEventListener('click', function(event) {
+          if (!menu.classList.contains('hidden') && !menu.contains(event.target) && event.target !== toggle) {
+            menu.classList.add('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
